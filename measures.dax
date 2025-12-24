@@ -1,0 +1,11 @@
+Total Customers = DISTINCTCOUNT(fact_customer_churn[customer_key])
+
+Churned Customers = CALCULATE([Total Customers], fact_customer_churn[is_churned] = 1)
+
+Churn Rate = DIVIDE([Churned Customers], [Total Customers], 0)
+
+Total MRR = SUM(fact_customer_churn[MonthlyCharges])
+
+Churned MRR = CALCULATE([Total MRR], fact_customer_churn[is_churned] = 1)
+
+MRR at Risk % = DIVIDE([Churned MRR], [Total MRR], 0)
